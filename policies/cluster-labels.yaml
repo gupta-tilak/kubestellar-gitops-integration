@@ -1,0 +1,23 @@
+apiVersion: cluster.kubestellar.io/v1alpha1
+kind: Cluster
+metadata:
+  name: wec-east-1
+  labels:
+    region: us-east
+    env: prod
+spec:
+  kubeconfigSecretRef:
+    name: wec-east-1-kubeconfig
+    namespace: kubestellar-system
+---
+apiVersion: cluster.kubestellar.io/v1alpha1
+kind: Cluster
+metadata:
+  name: wec-east-2
+  labels:
+    region: us-east
+    env: prod
+spec:
+  kubeconfigSecretRef:
+    name: wec-east-2-kubeconfig
+    namespace: kubestellar-system

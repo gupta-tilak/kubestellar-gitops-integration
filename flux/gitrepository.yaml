@@ -1,0 +1,12 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: kubestellar-gitops
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/your-org/kubestellar-gitops-integration.git
+  ref:
+    branch: main
+  secretRef:
+    name: wds-git-credentials

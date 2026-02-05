@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubestellar-gitops-demo
+  namespace: argocd
+spec:
+  project: kubestellar-wds
+  destination:
+    server: https://WDS_API_SERVER
+    namespace: gitops-demo
+  sources:
+    - repoURL: https://github.com/your-org/kubestellar-gitops-integration.git
+      targetRevision: main
+      path: apps/sample-app
+    - repoURL: https://github.com/your-org/kubestellar-gitops-integration.git
+      targetRevision: main
+      path: policies
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

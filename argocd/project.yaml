@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: kubestellar-wds
+  namespace: argocd
+spec:
+  description: GitOps to KubeStellar WDS
+  sourceRepos:
+    - https://github.com/your-org/kubestellar-gitops-integration.git
+  destinations:
+    - server: https://WDS_API_SERVER
+      namespace: gitops-demo
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
